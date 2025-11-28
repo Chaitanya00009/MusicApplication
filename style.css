@@ -1,0 +1,241 @@
+
+/* Prevent horizontal scroll */
+body, html {
+    overflow-x: hidden;
+}
+
+
+.top {
+    display: flex;
+    justify-content: space-between; /* heading left/right space to toggle */
+    align-items: center;           /* vertical center */
+    padding: 0 20px;               /* optional padding */
+   margin: 10px;
+}
+
+.top h1 {
+    margin: 0;
+    flex: 1;
+    text-align: center;            /* heading centered in remaining space */
+}
+
+
+.switch{
+    position: relative;
+    top: 1em;
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+    /* border: 1px black solid; */
+}
+.switch input{
+    display: none;
+}
+
+.switch .slider{
+    position: absolute;
+    height: 25px;
+    width: 50px;
+    background-color: gray;
+    cursor: pointer;
+     transition: background 0.3s; 
+     border-radius: 25px;
+}
+
+.switch .slider::before{
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.3s;
+}
+
+.switch input:checked + .slider {
+    background-color: #4ade80; /* green track */
+}
+
+.switch input:checked + .slider:before {
+    transform: translateX(25px); /* move knob right */
+}
+
+
+.application{
+    height: 100vh;
+    /* background-color: black; */
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 1em;
+}
+
+.filter{
+    padding: 20px;
+    background-color: #f9dcec;
+    border-radius: 2em;
+}
+.filter p{
+    display: inline;
+}
+
+.filter select{
+    background-color: #f9dcec;
+    border: solid 1px #f0bfda;
+    border-radius: 0.5em;
+}
+
+
+.songdisplay{
+    background-color:#d5e9f7;
+    border-radius: 2em;
+    padding: 10px;
+}
+
+
+.songdisplay .displaycard{
+    width: 80%;
+    height: 60%;
+    display: flex;
+    justify-content: center;
+    /* background-color: black; */
+    margin: 0 auto;
+}
+
+.songdisplay .displaycard img{
+    height: 80%;
+    width: 100%;
+    border-radius: 20px;
+}
+.songdisplay .audioplayer audio{
+padding-top: 2em;
+padding-left: 3.5em;
+width: 80%;
+border-radius: 1em;
+}
+.songdisplay .buttons{
+    display: flex;
+    justify-content: space-around;
+    padding-top: 1em;
+}
+.songdisplay .buttons button{
+    width: 150px;
+    height: 50px;
+    border-radius: 20px;
+    background-color: #c6dff1;
+}
+
+.songdisplay .addplaylist{
+display: flex;
+justify-content: center;
+padding-top: 2em;
+}
+.songdisplay .addplaylist button{
+    width: 150px;
+    height: 50px;
+    border-radius: 20px;
+    background-color: #c6dff1;
+}
+
+.playlist{
+    background-color: #f7eebe;
+    border-radius: 2em;
+    padding: 20px;
+}
+
+.playlist button{
+    border-radius: 0.5em;
+    border: 1px solid #efde7e;
+    height: 2em;
+    background-color: #f7eebe;
+}
+.playlist button:hover{
+    background-color: #efde7e;
+}
+#playlist{
+    width: 70%;
+    border-radius: 0.5em;
+    border: 1px solid #efde7e;
+    height: 2em;
+    background-color: #f7eebe;
+    padding-left: 10px;
+}
+#playlist::placeholder{
+    color: rgb(41, 41, 41);
+}
+
+.songlist p {
+  display: block;       /* ensures each song is on its own line */
+  margin: 5px 0;        /* optional: spacing between songs */
+  cursor: pointer;      /* keep pointer cursor on hover */
+  padding: 5px 10px;    /* optional: nicer spacing inside each line */
+  border-radius: 4px;   /* optional: rounded hover effect */
+  transition: background 0.2s;
+}
+
+.songlist p:hover {
+  background-color: rgba(0, 0, 0, 0.1); /* subtle hover effect */
+}
+
+/* =========================================
+   DARK MODE COLOR THEMES
+   ========================================= */
+
+body.dark {
+    background-color: #0f0f0f;
+    color: white;
+}
+
+/* Dark mode for filter panel */
+body.dark .filter {
+    background-color: #2b1e2f;
+    border-color: #593159;
+}
+
+/* Dark mode for song display panel */
+body.dark .songdisplay {
+    background-color: #1e2b33;
+}
+
+body.dark .songdisplay .buttons button,
+body.dark .songdisplay .addplaylist button {
+    background-color: #335060;
+    color: white;
+}
+
+/* Dark mode for playlist section */
+body.dark .playlist {
+    background-color: #2f2b1e;
+    border-color: #756c42;
+}
+
+body.dark .playlist button {
+    background-color: #5e5636;
+    color: white;
+}
+
+body.dark .playlist button:hover {
+    background-color: #756c42;
+}
+
+body.dark #playlist {
+    background-color: #564c2e;
+    border-color: #756c42;
+    color: white;
+}
+
+body.dark #playlist::placeholder {
+    color: #dddddd;
+}
+
+/* Song list and playlist songs */
+body.dark .songlist p,
+body.dark .playlist-song {
+    color: #e6e6e6;
+}
+
+/* Filter select box */
+body.dark select {
+    background-color: #3b2f3e;
+    color: white;
+    border-color: #6a5870;
+}
